@@ -1,0 +1,105 @@
+<!--
+	THIS EXAMPLE WAS DOWNLOADED FROM https://echarts.apache.org/examples/en/editor.html?c=bar-simple&code=bVPNbtpAEL7zFCNVlROJGgw2PyaNlCJV6i1Soh4acRjbC2xle9z1mkARD9MH6Av0yot1dlkMreLDeL07833fzH7u9eBJNDVkmFENYqsVHn-bZUa8p7EWupNSWWvAknc_wsugH4y6wHFs48TGqYmDvo2BjQMbhzaGNkaLGTDdnMqNUFoakgoVgiy1kIpqx7OhvCnEfN1s0NJNI9_gBoEfdWE8Cn1mDKdjnymjaeAzw3AyMWfT4cRnZeEoMq_heOKzhmjAZ4tZpwNUaUklQ-47AFrqXMR2yR_cdgzeV0sMmYDUkmPaFE2OGUJFyrQPN6Z3QNvMrde1xXWTuPrP-FOUnD1HVeLxT4LwAZ6xEoqOv3j5-MlV5GJp0lPBfSuPtw5mXxPlWlatJiVXK6E4D7eydpVm-UhmXnywB72ruAevXvPdvXonGIAlqQK1TfH2ySGGu-R-nx6gKO56yb0HZ8KVktmZLSGtqeCCIHp_ydg-MF8r6ESWohYrUjunyFgkttbomjKAEguT9lBS29nuDZgN5o1wGK7kmTTmcFMUt22lQf9GRtiLzTxBtCB1LjOeoGPmq9CoeLL9EywA30YMQb9vPw8cF-akFkoK1vMvpBNx8YA1oFPYMiZ4RXfq_cquXWPvL-V3oZFZ2p_qYqgfjXS1UoviSe8uHjRPSjmZW3s3WIZRFNqLsNLPKtwrx0Tk14X1ml5jtkwjzpnAnq2lMTzjaaraRv7zh_WFmfd5RG5QncPsLw&enc=deflate
+	⚠ Please be aware that this chart is not an official demo of Apache ECharts but is made by user-generated code.
+-->
+<!DOCTYPE html>
+<html lang="en" style="height: 100%">
+<head>
+  <meta charset="utf-8">
+</head>
+<body style="height: 100%; margin: 0">
+  <div id="container" style="height: 100%"></div>
+
+  
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  
+  <!-- Uncomment this line if you want to dataTool extension
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/dataTool.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use gl extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-gl/dist/echarts-gl.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-stat extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-stat/dist/ecStat.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to echarts-graph-modularity extension
+  <script type="text/javascript" src="https://echarts.apache.org/en/js/vendors/echarts-graph-modularity/dist/echarts-graph-modularity.min.js"></script>
+  -->
+  <!-- Uncomment this line if you want to use map
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+  -->
+  <!-- Uncomment these two lines if you want to use bmap extension
+  <script type="text/javascript" src="https://api.map.baidu.com/api?v=3.0&ak=YOUR_API_KEY"></script>
+  <script type="text/javascript" src="https://fastly.jsdelivr.net/npm/echarts@5/dist/extension/bmap.min.js"></script>
+  -->
+
+  <script type="text/javascript">
+    var dom = document.getElementById('container');
+    var myChart = echarts.init(dom, null, {
+      renderer: 'canvas',
+      useDirtyRect: false
+    });
+    var app = {};
+    
+    var option;
+
+
+const anos = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]; // Convertidos para inteiros
+const volumeChuva = [295.0, 211.5, 764.8, 497.9, 591.3, 388.5, 938.6, 465.6, 378.2, 528.5];
+
+ option = {
+  title: {
+    text: 'Volume de chuva acumulada por ano (2016 a 2025)',
+    subtext: 'Fazenda Carnaúba - Taperoá - PB',
+    left: 'center'
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    formatter: '{b}: <b>{c} mm</b>' 
+  },
+  grid: {
+    bottom: '15%' 
+  },
+  xAxis: {
+    type: 'category',
+    data: anos, 
+    name: 'Ano'
+  },
+  yAxis: {
+    type: 'value',
+    name: 'Total (mm)'
+  },
+  dataZoom: [
+    {
+      type: 'slider', 
+      start: 0,
+      end: 100
+    }
+  ],
+  series: [
+    {
+      name: 'Volume de Chuva',
+      type: 'bar', 
+      data: volumeChuva, 
+      itemStyle: {
+        color: '#2f4554' 
+      },
+      
+      label: {
+        show: true,
+        position: 'top',
+        formatter: '{c} mm'
+      }
+    }
+  ]
+};
+
+    if (option && typeof option === 'object') {
+      myChart.setOption(option);
+    }
+
+    window.addEventListener('resize', myChart.resize);
+  </script>
+</body>
+</html>
